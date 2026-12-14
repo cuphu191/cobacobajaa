@@ -1,0 +1,155 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EcoSort AI - Waste Classification</title>
+    <link rel="stylesheet" href="../static/style.css">
+</head>
+<body>
+
+    <header>
+        <div class="logo">♻ EcoSort AI</div>
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#classifier">AI Scanner</a>
+            <a href="#categories">Categories</a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero" id="home">
+            <div class="hero-content">
+                <p class="tagline">SMART WASTE MANAGEMENT</p>
+                <h1>Sort Your Waste.<br>Save Our Planet.</h1>
+                <p>
+                    Upload an image of your waste and let our AI
+                    identify its category automatically.
+                </p>
+                <a href="#classifier" class="main-button">
+                    Start Scanning
+                </a>
+            </div>
+        </section>
+
+        <section class="scanner" id="classifier">
+            <h2>AI Waste Scanner</h2>
+            <p class="section-description">
+                Upload a waste image to identify its category.
+            </p>
+
+            <div class="scanner-container">
+
+                <div class="upload-box">
+                    <div class="upload-icon">📷</div>
+                    <h3>Upload Waste Image</h3>
+                    <p>Choose an image from your device</p>
+
+                    <input
+                        type="file"
+                        id="imageInput"
+                        accept="image/*"
+                    >
+
+                    <img id="preview" alt="Image preview">
+
+                    <button id="analyzeBtn" disabled>
+                        Analyze Waste
+                    </button>
+
+                    <p id="aiStatus">Loading AI model...</p>
+                </div>
+
+                <div class="result-box">
+                    <h3>Analysis Result</h3>
+
+                    <div class="result-content">
+                        <p class="result-label">Detected Category</p>
+                        <h2 id="result">Waiting...</h2>
+
+                        <p class="result-label">Model Confidence</p>
+                        <h3 id="confidence">--%</h3>
+
+                        <div class="progress-background">
+                            <div id="progressBar"></div>
+                        </div>
+
+                        <div class="recommendation">
+                            <h4>♻ Disposal Recommendation</h4>
+                            <p id="recommendation">
+                                Upload an image to start the analysis.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="all-predictions">
+                        <h4>All AI Predictions</h4>
+                        <div id="predictionList">
+                            No predictions yet.
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <section class="categories" id="categories">
+            <h2>Waste Categories</h2>
+            <p class="section-description">
+                Learn about different types of waste.
+            </p>
+
+            <div class="category-grid">
+
+                <div class="category-card">
+                    <div class="category-icon">🥤</div>
+                    <h3>Plastic</h3>
+                    <p>Bottles, containers and plastic bags.</p>
+                </div>
+
+                <div class="category-card">
+                    <div class="category-icon">📄</div>
+                    <h3>Paper</h3>
+                    <p>Newspapers, cardboard and paper.</p>
+                </div>
+
+                <div class="category-card">
+                    <div class="category-icon">🥫</div>
+                    <h3>Metal</h3>
+                    <p>Aluminium cans and metal objects.</p>
+                </div>
+
+                <div class="category-card">
+                    <div class="category-icon">🍾</div>
+                    <h3>Glass</h3>
+                    <p>Glass bottles and glass containers.</p>
+                </div>
+
+                <div class="category-card">
+                    <div class="category-icon">🗑️</div>
+                    <h3>Trash</h3>
+                    <p>Other general waste materials.</p>
+                </div>
+
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <h3>EcoSort AI</h3>
+        <p>Making waste sorting smarter for a greener future.</p>
+        <p>© 2026 EcoSort AI</p>
+    </footer>
+
+    <!-- TensorFlow.js -->
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@1.3.1/dist/tf.min.js"></script>
+
+    <!-- Teachable Machine -->
+    <script src="https://cdn.jsdelivr.net/npm/@teachablemachine/image@0.8.3/dist/teachablemachine-image.min.js"></script>
+
+    <!-- Our JavaScript -->
+    <script src="../static/script.js"></script>
+
+</body>
+</html>
